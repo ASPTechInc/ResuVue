@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026-2027 ASPTechnologies Incorporation
+# SPDX-License-Identifier: MIT
+
+# Builds the image from this copy of the source instead of downloading it: npm run docker
+services:
+  app:
+    image: resuvue:local
+    build:
+      context: .
+      args:
+        RESUVUE_NO_UPDATER: ${RESUVUE_NO_UPDATER:-}

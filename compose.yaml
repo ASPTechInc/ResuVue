@@ -1,0 +1,88 @@
+# SPDX-FileCopyrightText: 2026-2027 ASPTechnologies Incorporation
+# SPDX-License-Identifier: MIT
+
+# Runs ResuVue with its database:  docker compose up --detach --wait
+# Then open http://localhost:3000. Optional settings, in the environment or a .env file:
+#
+#   RESUVUE_PORT       Port on this computer (3000)
+#   RESUVUE_VERSION    Image version, such as 1.0.0 (latest)
+#   POSTGRES_PASSWORD  Set it before the first start; letters and digits only (resuvue)
+#   ALLOW_REGISTRATION false stops new people from signing up (true)
+#   TRUST_PROXY        Number of reverse proxies in front of ResuVue (0)
+#   COMPOSE_PROFILES   auto-update installs new versions by itself; see "updater" below (off)
+#   UPDATE_INTERVAL    Seconds between checks for a new version (86400, a day)
+#   RESUVUE_IMAGE      Another image, such as your fork's (ghcr.io/asptechinc/resuvue)
+name: resuvue
+
+services:
+  app:
+    image: ${RESUVUE_IMAGE:-ghcr.io/asptechinc/resuvue}:${RESUVUE_VERSION:-latest}
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://resuvue:${POSTGRES_PASSWORD:-resuvue}@db:5432/resuvue
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-true}
+    # Reachable from this computer only. To open it to others, put a reverse proxy with HTTPS in front.
+    ports:
+      - "127.0.0.1:${RESUVUE_PORT:-3000}:3000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Has no published port, so only the application can reach it
+  db:
+    image: postgres:19-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: resuvue
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-resuvue}
+      POSTGRES_DB: resuvue
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      # Over TCP, because the server only accepts sockets while it is setting itself up
+      test: ["CMD", "pg_isready", "-U", "resuvue", "-h", "127.0.0.1"]
+      interval: 2s
+      retries: 30
+
+  # Only runs with COMPOSE_PROFILES=auto-update. Replaces the application when its image has a new version. To
+  # do that it controls Docker, which amounts to full control of this computer, so it is off by default.
+  updater:
+    image: docker:29-cli
+    profiles: [auto-update]
+    restart: unless-stopped
+    init: true
+    depends_on:
+      app:
+        condition: service_healthy
+    working_dir: /project
+    environment:
+      # The same settings or the application would be started with different ones
+      COMPOSE_PROJECT_NAME: ${COMPOSE_PROJECT_NAME}
+      RESUVUE_IMAGE: ${RESUVUE_IMAGE:-}
+      RESUVUE_VERSION: ${RESUVUE_VERSION:-}
+      RESUVUE_PORT: ${RESUVUE_PORT:-}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      TRUST_PROXY: ${TRUST_PROXY:-}
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-}
+      UPDATE_INTERVAL: ${UPDATE_INTERVAL:-86400}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./compose.yaml:/project/compose.yaml:ro
+    command:
+      - sh
+      - -c
+      - |
+        while true; do
+          docker compose pull --quiet app && docker compose up --detach --no-deps app
+          # Remove the versions this replaced
+          docker image prune --force --filter label=org.opencontainers.image.title=ResuVue
+          sleep "$$UPDATE_INTERVAL"
+        done
+
+volumes:
+  database:

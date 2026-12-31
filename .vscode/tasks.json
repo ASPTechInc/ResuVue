@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start database",
+      "type": "npm",
+      "script": "db",
+      "presentation": { "reveal": "silent" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Verify",
+      "type": "npm",
+      "script": "verify",
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

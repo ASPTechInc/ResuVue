@@ -1,0 +1,11 @@
+# Generated, vendored or third-party content that Prettier must not rewrite.
+dist/
+dist-pages/
+coverage/
+test-results/
+playwright-report/
+node_modules/
+package-lock.json
+LICENSES/
+# Markdown is hand-wrapped prose; leave it alone.
+*.md

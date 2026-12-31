@@ -1,0 +1,7 @@
+# Runs before every commit. Skip it in an emergency with `git commit --no-verify`.
+
+# 1. Lint and format the staged files. Fixes are added to the commit.
+npx lint-staged
+
+# 2. Run the tests that don't need a database.
+npm run test:quick

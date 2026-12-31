@@ -1,0 +1,31 @@
+{
+  "name": "@resuvue/frontend",
+  "version": "1.0.0",
+  "description": "ResuVue web interface",
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "@resuvue/shared": "*",
+    "pdfmake": "^0.3.16",
+    "vue": "^3.5.48",
+    "vue-draggable-plus": "^0.6.1",
+    "vue-router": "^5.7.7"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:pages": "vite --mode pages",
+    "build": "vite build",
+    "build:pages": "vite build --mode pages",
+    "preview:pages": "vite preview --mode pages",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vue/test-utils": "^2.6.0",
+    "jsdom": "^31.3.0",
+    "marked": "^18.4.5",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

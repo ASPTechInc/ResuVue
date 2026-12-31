@@ -1,0 +1,75 @@
+{
+  "name": "resuvue",
+  "version": "1.0.0",
+  "description": "A free and open-source web application for creating professional résumés",
+  "license": "MIT",
+  "author": "ASPTechnologies Incorporation <318654411+ASPTechInc@users.noreply.github.com>",
+  "private": true,
+  "homepage": "https://github.com/ASPTechInc/ResuVue#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ASPTechInc/ResuVue.git"
+  },
+  "bugs": "https://github.com/ASPTechInc/ResuVue/issues",
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22.22.1"
+  },
+  "scripts": {
+    "db": "bash scripts/start_db.sh",
+    "dev": "concurrently --kill-others --names api,web \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "dev:pages": "npm run dev:pages -w frontend",
+    "build": "npm run build -w frontend",
+    "build:pages": "npm run build:pages -w frontend",
+    "preview:pages": "npm run preview:pages -w frontend",
+    "start": "npm start -w backend",
+    "docker": "docker compose -f compose.yaml -f compose.build.yaml up --build --detach --wait",
+    "test": "npm run test:quick && npm test -w backend",
+    "test:quick": "node --test \"test/*.test.js\" && npm test -w shared && npm test -w frontend",
+    "test:e2e": "npm run build && npm run build:pages && playwright test",
+    "test:container": "bash scripts/test_container.sh",
+    "screenshots": "npm run build && npm run build:pages && SCREENSHOTS=1 playwright test",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "licenses": "bash scripts/foss_audit.sh",
+    "verify": "npm run format:check && npm run lint && npm run licenses && npm run build && npm run build:pages && npm test",
+    "prepare": "husky || true"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "globals": "^17.15.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3"
+  },
+  "lint-staged": {
+    "*.{js,vue}": [
+      "eslint --fix --max-warnings 0",
+      "prettier --write"
+    ],
+    "*.{css,html,json,yml,yaml}": "prettier --write"
+  },
+  "overrides": {
+    "js-beautify": {
+      "glob": "^15.0.20"
+    },
+    "editorconfig": {
+      "minimatch": "^11.0.8"
+    },
+    "sequelize": {
+      "uuid": "^11.1.1"
+    }
+  }
+}

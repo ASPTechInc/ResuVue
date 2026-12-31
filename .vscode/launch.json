@@ -1,0 +1,64 @@
+{
+  // Run ResuVue from the Run and Debug panel (F5). Needs a .env file; see "Running application"
+  // in README.md. "ResuVue: run application" starts the database, the API and the web page.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "API",
+      "type": "node",
+      "request": "launch",
+      "runtimeArgs": ["--watch", "--env-file=.env"],
+      "program": "${workspaceFolder}/backend/src/server.js",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "restart": true,
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Web",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev -w frontend",
+      "cwd": "${workspaceFolder}",
+      "serverReadyAction": {
+        "pattern": "Local: +(http://localhost:[0-9]+)",
+        "uriFormat": "%s",
+        "action": "debugWithChrome",
+        "webRoot": "${workspaceFolder}/frontend"
+      }
+    },
+    {
+      // Without accounts, database or .env, as on GitHub Pages
+      "name": "ResuVue: browser only",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev:pages",
+      "cwd": "${workspaceFolder}",
+      "serverReadyAction": {
+        "pattern": "Local: +(http://localhost:[0-9]+)",
+        "uriFormat": "%s",
+        "action": "debugWithChrome",
+        "webRoot": "${workspaceFolder}/frontend"
+      },
+      "presentation": { "order": 2 }
+    },
+    {
+      "name": "Backend tests",
+      "type": "node",
+      "request": "launch",
+      "runtimeArgs": ["--test"],
+      "cwd": "${workspaceFolder}/backend",
+      "console": "integratedTerminal",
+      "preLaunchTask": "Start database"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "ResuVue: run application",
+      "configurations": ["API", "Web"],
+      "preLaunchTask": "Start database",
+      "stopAll": true,
+      "presentation": { "order": 1 }
+    }
+  ]
+}

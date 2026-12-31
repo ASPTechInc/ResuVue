@@ -1,0 +1,5 @@
+# Runs before every push. Skip it in an emergency with `git push --no-verify`.
+
+# Formatting, lint, licences, build and all tests, as in CI. The backend tests need the database
+# (`npm run db`).
+npm run verify

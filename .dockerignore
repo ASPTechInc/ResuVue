@@ -1,0 +1,16 @@
+# Send only what the Dockerfile copies
+*
+!LICENSE
+!CHANGELOG.md
+!PRIVACY_POLICY.md
+!package.json
+!package-lock.json
+!shared/package.json
+!shared/src
+!backend/package.json
+!backend/src
+!frontend
+**/node_modules
+**/dist
+**/dist-pages
+frontend/test

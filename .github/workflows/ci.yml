@@ -1,0 +1,100 @@
+# SPDX-FileCopyrightText: 2026-2027 ASPTechnologies Incorporation
+# SPDX-License-Identifier: MIT
+
+# CI means Continuous Integration.
+# Runs on every pull request to main: formatting, lint, dependency licences, frontend build and
+# tests (`npm run verify`) and both versions in a real browser (`npm run test:e2e`). The backend and
+# browser tests use a PostgreSQL service. container.yml tests the container image.
+name: CI
+
+on:
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:19-alpine
+        env:
+          POSTGRES_USER: resuvue
+          POSTGRES_PASSWORD: resuvue
+          POSTGRES_DB: resuvue_test
+        ports:
+          - "5432:5432"
+        options: >-
+          --health-cmd "pg_isready -U resuvue -h 127.0.0.1"
+          --health-interval 2s
+          --health-retries 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Formatting, lint, licences, build and tests
+        run: npm run verify
+
+  browser:
+    name: Browser tests
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:19-alpine
+        env:
+          POSTGRES_USER: resuvue
+          POSTGRES_PASSWORD: resuvue
+          POSTGRES_DB: resuvue_test
+        ports:
+          - "5432:5432"
+        options: >-
+          --health-cmd "pg_isready -U resuvue -h 127.0.0.1"
+          --health-interval 2s
+          --health-retries 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Test both versions
+        run: npm run test:e2e
+
+      - name: Keep the traces of failed tests
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-test-traces
+          path: test-results/
+          retention-days: 7

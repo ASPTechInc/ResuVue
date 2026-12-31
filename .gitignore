@@ -1,0 +1,47 @@
+# Mac/Linux/Windows
+.DS_Store
+.directory
+Thumbs.db
+desktop.ini
+
+# Node / npm
+node_modules/
+*.log
+.npm/
+*.tgz
+
+# Build output (Vue / Vite)
+dist/
+dist-ssr/
+dist-pages/
+.vite/
+*.tsbuildinfo
+
+# Tests
+coverage/
+playwright-report/
+test-results/
+
+# IDEs
+.idea/
+*.iml
+*.swp
+*.swo
+
+# Secrets (database credentials, session keys, certificates)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+
+# Local database dumps and ResuVue backups; they can contain people's résumés
+*.dump
+*.backup
+pgdata/
+
+# 'act' files (a local GitHub workflow test tool)
+.vars
+.secrets
+.artifacts/

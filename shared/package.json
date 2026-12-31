@@ -1,0 +1,20 @@
+{
+  "name": "@resuvue/shared",
+  "version": "1.0.0",
+  "description": "Résumé format used by both the frontend and the backend",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.js",
+    "./pdf": "./src/pdf.js",
+    "./validation": "./src/validation.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

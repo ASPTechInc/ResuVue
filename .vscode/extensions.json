@@ -1,0 +1,4 @@
+{
+  "recommendations": ["vue.volar", "dbaeumer.vscode-eslint", "esbenp.prettier-vscode"],
+  "unwantedRecommendations": ["redhat.java", "vscjava.vscode-java-pack", "vscjava.vscode-gradle"]
+}

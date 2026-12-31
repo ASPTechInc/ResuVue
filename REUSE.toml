@@ -1,0 +1,12 @@
+# Licensing information for files that cannot carry an SPDX header (JSON, images) or where a header would be noise (Markdown, config). Source files carry their
+# SPDX headers, which take precedence. See https://reuse.software and run `reuse lint` to check.
+version = 1
+SPDX-PackageName = "ResuVue"
+SPDX-PackageSupplier = "ASPTechnologies Incorporation"
+SPDX-PackageDownloadLocation = "https://github.com/ASPTechInc/ResuVue"
+
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2025-2027 ASPTechnologies Incorporation"
+SPDX-License-Identifier = "MIT"
