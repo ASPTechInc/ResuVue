@@ -2,17 +2,17 @@
 //
 // SPDX-License-Identifier: MIT
 
-import { normaliseDocument } from "@resuvue/shared";
-import { onBeforeUnmount, ref, watch } from "vue";
-import { resumes } from "./resumes.js";
+import { normaliseDocument } from '@resuvue/shared';
+import { onBeforeUnmount, ref, watch } from 'vue';
+import { resumes } from './resumes.js';
 
 const DELAY = 800;
 
 /** Loads a résumé and saves it shortly after every change. */
 export function useResume(id) {
   const resume = ref();
-  const status = ref("loading"); // loading, saved, unsaved, saving or error
-  const error = ref("");
+  const status = ref('loading'); // loading, saved, unsaved, saving or error
+  const error = ref('');
   let timer;
   let saving;
   // Counted, so that typing during a save is noticed: the two differ until everything is stored
@@ -26,17 +26,17 @@ export function useResume(id) {
     clearTimeout(timer);
     resume.value = { ...data, document: normaliseDocument(data.document) };
     savedEdits = edits;
-    status.value = "saved";
-    error.value = "";
+    status.value = 'saved';
+    error.value = '';
     stopWatching = watch(
       resume,
       () => {
         edits += 1;
-        status.value = "unsaved";
+        status.value = 'unsaved';
         clearTimeout(timer);
         timer = setTimeout(() => save().catch(() => {}), DELAY);
       },
-      { deep: true, flush: "sync" },
+      { deep: true, flush: 'sync' },
     );
   }
 
@@ -45,13 +45,13 @@ export function useResume(id) {
     // Again if the user typed while the last save was on its way
     while (savedEdits !== edits) {
       const sending = edits;
-      status.value = "saving";
+      status.value = 'saving';
       const { title, document } = resume.value;
       ({ revision } = await resumes.save(id, { title, document, revision }));
       savedEdits = sending;
     }
-    status.value = "saved";
-    error.value = "";
+    status.value = 'saved';
+    error.value = '';
   }
 
   /** Saves any changes now. Rejects if they could not be saved. */
@@ -60,7 +60,7 @@ export function useResume(id) {
     // One save at a time. Two would send the same revision and the second would be refused.
     saving ??= sendEdits()
       .catch(reason => {
-        status.value = "error";
+        status.value = 'error';
         error.value = reason.message;
         throw reason;
       })
@@ -77,7 +77,7 @@ export function useResume(id) {
     try {
       replace(await resumes.read(id));
     } catch (reason) {
-      status.value = "error";
+      status.value = 'error';
       error.value = reason.message;
     }
   }
@@ -86,9 +86,9 @@ export function useResume(id) {
   const warnIfUnsaved = event => {
     if (savedEdits !== edits) event.preventDefault();
   };
-  addEventListener("beforeunload", warnIfUnsaved);
+  addEventListener('beforeunload', warnIfUnsaved);
   onBeforeUnmount(() => {
-    removeEventListener("beforeunload", warnIfUnsaved);
+    removeEventListener('beforeunload', warnIfUnsaved);
     clearTimeout(timer);
   });
 

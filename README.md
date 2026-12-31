@@ -110,7 +110,7 @@ Ideas that are not built yet. Help with any of them is welcome; see [CONTRIBUTIN
 
 | **About** | **Browser-only version** | **Self-hosting** | **On a phone** |
 | :-: | :-: | :-: | :-: |
-| <img src="assets/screenshots/dark-theme/about-screen-dark.png" /> | <img src="assets/screenshots/dark-theme/browser-only-screen-dark.png" /> | <img src="assets/screenshots/dark-theme/run-it-on-your-own-server-screen-dark.png" /> | <img src="assets/screenshots/dark-theme/phone-screen-dark.png" /> |
+| <img src="assets/screenshots/dark-theme/about-screen-dark.png" /> | <img src="assets/screenshots/dark-theme/browser-only-screen-dark.png" /> | <img src="assets/screenshots/dark-theme/run-it-on-your-server-screen-dark.png" /> | <img src="assets/screenshots/dark-theme/phone-screen-dark.png" /> |
 
 ### Light mode
 
@@ -128,7 +128,7 @@ Ideas that are not built yet. Help with any of them is welcome; see [CONTRIBUTIN
 
 | **About** | **Browser-only version** | **Self-hosting** | **On a phone** |
 | :-: | :-: | :-: | :-: |
-| <img src="assets/screenshots/light-theme/about-screen-light.png" /> | <img src="assets/screenshots/light-theme/browser-only-screen-light.png" /> | <img src="assets/screenshots/light-theme/run-it-on-your-own-server-screen-light.png" /> | <img src="assets/screenshots/light-theme/phone-screen-light.png" /> |
+| <img src="assets/screenshots/light-theme/about-screen-light.png" /> | <img src="assets/screenshots/light-theme/browser-only-screen-light.png" /> | <img src="assets/screenshots/light-theme/run-it-on-your-server-screen-light.png" /> | <img src="assets/screenshots/light-theme/phone-screen-light.png" /> |
 
 ---
 

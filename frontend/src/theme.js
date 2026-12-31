@@ -2,16 +2,16 @@
 //
 // SPDX-License-Identifier: MIT
 
-import { ref, watchEffect } from "vue";
+import { ref, watchEffect } from 'vue';
 
-const KEY = "resuvue-theme";
+const KEY = 'resuvue-theme';
 
 function readTheme() {
   try {
     const saved = localStorage.getItem(KEY);
-    return ["light", "dark"].includes(saved) ? saved : "system";
+    return ['light', 'dark'].includes(saved) ? saved : 'system';
   } catch {
-    return "system"; // storage is blocked
+    return 'system'; // storage is blocked
   }
 }
 

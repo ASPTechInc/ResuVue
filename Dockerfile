@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 
 # The full application: the API and the web interface, without PostgreSQL. compose.yaml adds that.
-# The build stages run on the builder's own processor. Only JavaScript is copied from them, so the
+# The build stages run on the processor of the computer that builds the image. Only JavaScript is copied from them, so the
 # same files work in the image for every platform.
 
 FROM --platform=${BUILDPLATFORM:-linux/amd64} node:22-alpine AS manifests

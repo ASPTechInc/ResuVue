@@ -5,8 +5,8 @@ SPDX-License-Identifier: MIT
 -->
 
 <script setup>
-import { TIMELINE_KINDS } from "@resuvue/shared";
-import { computed } from "vue";
+import { TIMELINE_KINDS } from '@resuvue/shared';
+import { computed } from 'vue';
 
 const props = defineProps({ entries: { type: Array, required: true } });
 

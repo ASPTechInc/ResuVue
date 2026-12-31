@@ -2,20 +2,20 @@
 //
 // SPDX-License-Identifier: MIT
 
-import { formatPeriod, toMonths } from "./dates.js";
+import { formatPeriod, toMonths } from './dates.js';
 
 const MAX_YEARS = 20;
 
 // The sections whose items take place over time
 const KINDS = [
-  { id: "work", label: "Experience", name: item => item.position || item.name, detail: item => item.name },
+  { id: 'work', label: 'Experience', name: item => item.position || item.name, detail: item => item.name },
   {
-    id: "education",
-    label: "Education",
-    name: item => [item.studyType, item.area].filter(Boolean).join(" ") || item.institution,
+    id: 'education',
+    label: 'Education',
+    name: item => [item.studyType, item.area].filter(Boolean).join(' ') || item.institution,
     detail: item => item.institution,
   },
-  { id: "projects", label: "Projects", name: item => item.name, detail: () => "" },
+  { id: 'projects', label: 'Projects', name: item => item.name, detail: () => '' },
 ];
 
 export const TIMELINE_KINDS = KINDS.map(({ id, label }) => ({ id, label }));
@@ -28,13 +28,13 @@ export function timeline(document, now = new Date()) {
       const start = toMonths(item.startDate);
       const end = item.endDate ? toMonths(item.endDate, true) : Math.max(thisMonth, start ?? 0);
       if (start === undefined || end === undefined || end < start) return [];
-      const name = kind.name(item) || "Untitled";
+      const name = kind.name(item) || 'Untitled';
       const detail = kind.detail(item);
       return [
         {
           kind: kind.id,
           name,
-          detail: detail === name ? "" : detail,
+          detail: detail === name ? '' : detail,
           period: formatPeriod(item.startDate, item.endDate),
           start,
           end: end + 1, // up to the end of the last month
@@ -47,8 +47,8 @@ export function timeline(document, now = new Date()) {
 
 // Whole words only, so "Java" is not found in "JavaScript", nor "C" in "C++"
 const mentions = (text, term) => {
-  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}+#])`, "iu").test(text);
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}+#])`, 'iu').test(text);
 };
 
 /**
@@ -61,9 +61,9 @@ export function skillHeatmap(document, now = new Date()) {
     to: Math.floor((entry.end - 1) / 12),
     name: entry.name,
     text: Object.entries(entry.item)
-      .filter(([key]) => key !== "url")
+      .filter(([key]) => key !== 'url')
       .flatMap(([, value]) => value)
-      .join("\n"),
+      .join('\n'),
   }));
   const skills = document.skills.filter(skill => skill.name.trim());
   if (entries.length === 0 || skills.length === 0) return { years: [], rows: [], max: 0 };

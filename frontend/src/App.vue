@@ -5,22 +5,22 @@ SPDX-License-Identifier: MIT
 -->
 
 <script setup>
-import { ref } from "vue";
-import { useRouter } from "vue-router";
-import { BROWSER_ONLY } from "./resumes.js";
-import { signOut, user } from "./session.js";
+import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { BROWSER_ONLY } from './resumes.js';
+import { signOut, user } from './session.js';
 
 const router = useRouter();
-const error = ref("");
+const error = ref('');
 
 async function leave() {
-  error.value = "";
+  error.value = '';
   try {
     // Leave the page first, so that the editor can save its last changes
-    await router.push("/");
-    if (router.currentRoute.value.path !== "/") return; // the user chose to stay
+    await router.push('/');
+    if (router.currentRoute.value.path !== '/') return; // the user chose to stay
     await signOut();
-    await router.push("/sign-in");
+    await router.push('/sign-in');
   } catch (reason) {
     error.value = reason.message;
   }
@@ -30,7 +30,7 @@ async function leave() {
 <template>
   <header class="topbar">
     <RouterLink to="/" class="brand"><img src="/icon.svg" alt="" width="28" height="28" /> ResuVue</RouterLink>
-    <nav aria-label="App">
+    <nav aria-label="Application">
       <RouterLink to="/settings">Settings</RouterLink>
       <RouterLink to="/about">About</RouterLink>
     </nav>

@@ -2,16 +2,16 @@
 //
 // SPDX-License-Identifier: MIT
 
-import { resumeSchemas, validate } from "@resuvue/shared/validation";
-import { z } from "zod";
-import { HttpError } from "./errors.js";
+import { resumeSchemas, validate } from '@resuvue/shared/validation';
+import { z } from 'zod';
+import { HttpError } from './errors.js';
 
-const newPassword = z.string().min(10, "Use at least 10 characters for the password").max(200);
+const newPassword = z.string().min(10, 'Use at least 10 characters for the password').max(200);
 
 export const schemas = {
   ...resumeSchemas,
   register: z.object({
-    email: z.string().trim().toLowerCase().max(254).pipe(z.email("Enter a valid email address")),
+    email: z.string().trim().toLowerCase().max(254).pipe(z.email('Enter a valid email address')),
     password: newPassword,
   }),
   // No minimum length: a short password is simply wrong and gets the same answer as any other

@@ -2,12 +2,12 @@
 //
 // SPDX-License-Identifier: MIT
 
-import { toView } from "./view.js";
+import { toView } from './view.js';
 
 // The live preview (.paper in frontend/src/style.css) uses the same sizes, in points
 const PAGE_WIDTH = 595;
 const SIDEBAR = 190;
-const GREY = "#555555";
+const GREY = '#555555';
 const LAYOUTS = {
   classic: { margin: 42, size: 10, gap: 7 },
   compact: { margin: 28, size: 9, gap: 4 },
@@ -23,7 +23,7 @@ function sectionBlocks(section, { width, size, gap, color, ruleColor, ink, stack
     stack: [
       { text: section.title, bold: true, fontSize: size * 1.2, color },
       {
-        canvas: [{ type: "line", x1: 0, y1: 2, x2: width, y2: 2, lineWidth: 0.75, lineColor: ruleColor }],
+        canvas: [{ type: 'line', x1: 0, y1: 2, x2: width, y2: 2, lineWidth: 0.75, lineColor: ruleColor }],
         margin: [0, 0, 0, size * 0.4],
       },
     ],
@@ -43,8 +43,8 @@ function sectionBlocks(section, { width, size, gap, color, ruleColor, ink, stack
         dates && !stacked
           ? {
               columns: [
-                { ...heading, width: "*" },
-                { ...dates, width: "auto" },
+                { ...heading, width: '*' },
+                { ...dates, width: 'auto' },
               ],
               columnGap: size,
             }
@@ -52,7 +52,7 @@ function sectionBlocks(section, { width, size, gap, color, ruleColor, ink, stack
         stacked && dates,
         entry.text && { text: entry.text },
         entry.bullets.length > 0 && { ul: entry.bullets },
-        entry.tags.length > 0 && { text: entry.tags.join(", "), color: muted },
+        entry.tags.length > 0 && { text: entry.tags.join(', '), color: muted },
       ].filter(Boolean),
       margin: [0, 0, 0, gap],
     };
@@ -71,17 +71,17 @@ export function pdfDefinition(document, title) {
   ].filter(Boolean);
   const summary = view.summary ? [{ text: view.summary, margin: [0, size * 0.6, 0, 0] }] : [];
   const common = {
-    pageSize: "A4",
-    info: { title, author: view.name, creator: "ResuVue", producer: "ResuVue" },
-    language: "en-GB",
-    defaultStyle: { font: "Roboto", fontSize: size, lineHeight: 1.15, color: "#222222" },
+    pageSize: 'A4',
+    info: { title, author: view.name, creator: 'ResuVue', producer: 'ResuVue' },
+    language: 'en-GB',
+    defaultStyle: { font: 'Roboto', fontSize: size, lineHeight: 1.15, color: '#222222' },
     // Keep a section heading on the same page as what follows it
     pageBreakBefore: (node, { getFollowingNodesOnPage }) =>
       node.headlineLevel === 1 && getFollowingNodesOnPage().length === 0,
   };
 
   // The sidebar is a coloured rectangle behind every page, with two columns of text on top
-  if (view.template === "modern") {
+  if (view.template === 'modern') {
     const left = SIDEBAR + 22;
     const mainWidth = PAGE_WIDTH - left - margin;
     const asideWidth = SIDEBAR - 44;
@@ -89,12 +89,12 @@ export function pdfDefinition(document, title) {
       width: asideWidth,
       size,
       gap,
-      color: "#ffffff",
-      ruleColor: "#ffffff",
-      ink: "#ffffff",
+      color: '#ffffff',
+      ruleColor: '#ffffff',
+      ink: '#ffffff',
       stacked: true,
     };
-    const contact = { title: "Contact", entries: [] };
+    const contact = { title: 'Contact', entries: [] };
     const aside = [
       ...(view.contact.length > 0
         ? [
@@ -111,14 +111,14 @@ export function pdfDefinition(document, title) {
       ...common,
       pageMargins: [22, margin, margin, margin],
       background: (page, { height }) => ({
-        canvas: [{ type: "rect", x: 0, y: 0, w: SIDEBAR, h: height, color: accent }],
+        canvas: [{ type: 'rect', x: 0, y: 0, w: SIDEBAR, h: height, color: accent }],
       }),
       content: [
         { stack: name, margin: [left - 22, 0, 0, 0] },
         {
           columns: [
-            { stack: aside, width: asideWidth, color: "#ffffff" },
-            { stack: [...summary, ...main], width: "*" },
+            { stack: aside, width: asideWidth, color: '#ffffff' },
+            { stack: [...summary, ...main], width: '*' },
           ],
           columnGap: 44,
         },
@@ -127,7 +127,7 @@ export function pdfDefinition(document, title) {
   }
 
   const contact = view.contact.flatMap((item, index) => [
-    ...(index > 0 ? [{ text: "  |  ", color: "#999999" }] : []),
+    ...(index > 0 ? [{ text: '  |  ', color: '#999999' }] : []),
     linked(item),
   ]);
   return {

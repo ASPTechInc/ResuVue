@@ -5,10 +5,10 @@ SPDX-License-Identifier: MIT
 -->
 
 <script setup>
-import { nextTick, ref } from "vue";
-import { VueDraggable } from "vue-draggable-plus";
-import FieldInput from "./FieldInput.vue";
-import MoveButtons from "./MoveButtons.vue";
+import { nextTick, ref } from 'vue';
+import { VueDraggable } from 'vue-draggable-plus';
+import FieldInput from './FieldInput.vue';
+import MoveButtons from './MoveButtons.vue';
 
 const props = defineProps({
   fields: { type: Array, required: true },
@@ -22,7 +22,7 @@ async function add() {
   items.value.push(props.newItem());
   // The new fields exist after the next update; put the cursor in the first one
   await nextTick();
-  root.value.querySelector(".item:last-child input")?.focus();
+  root.value.querySelector('.item:last-child input')?.focus();
 }
 </script>
 

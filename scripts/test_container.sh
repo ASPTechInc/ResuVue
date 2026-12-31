@@ -52,6 +52,15 @@ echo "ok: keeps its data when the containers are replaced"
 published() { docker compose --project-name resuvue-container-test -f compose.yaml "$@"; }
 publish() { docker push --quiet "$RESUVUE_IMAGE:latest" >/dev/null; }
 app_version() { docker inspect --format '{{ index .Config.Labels "test.version" }}' "$(published ps --quiet app)" 2>/dev/null || true; }
+# The updater can replace the container at any moment, so wait for the version and for its answer
+wait_for_version() {
+  for _ in {1..120}; do
+    [[ "$(app_version)" == "$1" ]] && request "$URL/api/health" >/dev/null 2>&1 && return
+    sleep 0.5
+  done
+  echo "Version $1 did not start" >&2
+  return 1
+}
 docker run --detach --name resuvue-test-registry --publish "127.0.0.1:$REGISTRY_PORT:5000" registry:3 >/dev/null
 label() { echo "FROM resuvue:local" | docker build --quiet --label "test.version=$1" --tag "$RESUVUE_IMAGE:$1" - >/dev/null; }
 # Both now, because the updater removes old images and that can break a build in progress
@@ -60,13 +69,11 @@ label 2
 docker tag "$RESUVUE_IMAGE:1" "$RESUVUE_IMAGE:latest"
 for _ in {1..20}; do publish 2>/dev/null && break || sleep 0.5; done
 export COMPOSE_PROFILES=auto-update UPDATE_INTERVAL=2
-published up --detach --wait >/dev/null 2>&1
-[[ "$(app_version)" == 1 ]]
+published up --detach >/dev/null 2>&1
+wait_for_version 1
 docker tag "$RESUVUE_IMAGE:2" "$RESUVUE_IMAGE:latest"
 publish
 docker tag resuvue:local "$RESUVUE_IMAGE:latest" # so that version 2 has to come from the registry
-for _ in {1..60}; do [[ "$(app_version)" == 2 ]] && break || sleep 0.5; done
-[[ "$(app_version)" == 2 ]]
-published up --detach --wait >/dev/null 2>&1
+wait_for_version 2
 [[ "$(request "$URL/api/resumes/$ID" | json .title)" == "CV" ]]
 echo "ok: the updater installs a new version and keeps the data"

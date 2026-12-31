@@ -5,20 +5,20 @@ SPDX-License-Identifier: MIT
 -->
 
 <script setup>
-import { onMounted, ref } from "vue";
-import { DOCUMENTS } from "../documents.js";
+import { onMounted, ref } from 'vue';
+import { DOCUMENTS } from '../documents.js';
 
 const props = defineProps({ name: { type: String, required: true } });
 
 const { title, html, text } = DOCUMENTS[props.name];
-const content = ref("");
-const error = ref("");
+const content = ref('');
+const error = ref('');
 
 onMounted(async () => {
   try {
     content.value = await (html ?? text)();
   } catch {
-    error.value = "This page could not be loaded. Check your connection.";
+    error.value = 'This page could not be loaded. Check your connection.';
   }
 });
 </script>
@@ -28,7 +28,7 @@ onMounted(async () => {
     <p><RouterLink to="/about">← About</RouterLink></p>
     <h1>{{ title }}</h1>
     <p v-if="error" class="error" role="alert">{{ error }}</p>
-    <!-- eslint-disable-next-line vue/no-v-html -- made from this repository's own files at build time -->
+    <!-- eslint-disable-next-line vue/no-v-html -- made from files in this repository at build time -->
     <div v-else-if="html" class="prose" v-html="content"></div>
     <pre v-else tabindex="0">{{ content }}</pre>
   </main>

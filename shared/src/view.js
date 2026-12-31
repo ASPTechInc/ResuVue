@@ -2,24 +2,24 @@
 //
 // SPDX-License-Identifier: MIT
 
-import { formatDate, formatPeriod } from "./dates.js";
-import { itemsOf } from "./document.js";
-import { sectionType } from "./sections.js";
+import { formatDate, formatPeriod } from './dates.js';
+import { itemsOf } from './document.js';
+import { sectionType } from './sections.js';
 
-const filled = values => (values ?? []).map(value => (value || "").trim()).filter(Boolean);
+const filled = values => (values ?? []).map(value => (value || '').trim()).filter(Boolean);
 
 /** Links in a résumé may only open web pages or an email, never run a script. */
 export function safeUrl(value) {
-  const url = (value ?? "").trim();
+  const url = (value ?? '').trim();
   if (!url || /\s/.test(url)) return undefined;
   if (/^(https?:\/\/|mailto:)/i.test(url)) return url;
   // Any other scheme, such as javascript:. Digits after the colon are a port: example.org:8080.
   if (/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(url)) return undefined;
   // Most people leave out https://
-  return url.includes(".") ? `https://${url}` : undefined;
+  return url.includes('.') ? `https://${url}` : undefined;
 }
 
-const displayUrl = url => url.replace(/^(https?:\/\/(www\.)?|mailto:)/i, "").replace(/\/$/, "");
+const displayUrl = url => url.replace(/^(https?:\/\/(www\.)?|mailto:)/i, '').replace(/\/$/, '');
 
 /**
  * Everything a template needs to draw a résumé, with blank values, empty items and hidden sections
@@ -34,14 +34,14 @@ export function toView(document) {
   const contact = [
     {
       text: basics.email.trim(),
-      url: basics.email.includes("@") ? safeUrl(`mailto:${basics.email.trim()}`) : undefined,
+      url: basics.email.includes('@') ? safeUrl(`mailto:${basics.email.trim()}`) : undefined,
     },
     { text: basics.phone.trim() },
-    { text: filled([city, region, countryCode]).join(", ") },
+    { text: filled([city, region, countryCode]).join(', ') },
     { text: website ? displayUrl(website) : basics.url.trim(), url: website },
     ...basics.profiles.map(profile => {
       const url = safeUrl(profile.url);
-      return { text: filled([profile.network, profile.username || (url && displayUrl(url))]).join(": "), url };
+      return { text: filled([profile.network, profile.username || (url && displayUrl(url))]).join(': '), url };
     }),
   ].filter(({ text }) => text);
 
@@ -60,11 +60,11 @@ export function toView(document) {
           .map(item => {
             const { heading, sub, text, bullets, tags } = type.view(item);
             return {
-              heading: (heading ?? "").trim(),
+              heading: (heading ?? '').trim(),
               url: safeUrl(item.url),
-              sub: filled(sub).join(", "),
+              sub: filled(sub).join(', '),
               dates: formatPeriod(item.startDate, item.endDate) || formatDate(item.date ?? item.releaseDate),
-              text: (text ?? "").trim(),
+              text: (text ?? '').trim(),
               bullets: filled(bullets),
               tags: filled(tags),
             };

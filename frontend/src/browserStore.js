@@ -2,14 +2,14 @@
 //
 // SPDX-License-Identifier: MIT
 
-import { normaliseDocument } from "@resuvue/shared";
-import { pdfDefinition } from "@resuvue/shared/pdf";
-import { resumeSchemas, validate } from "@resuvue/shared/validation";
-import { downloadBlob } from "./api.js";
+import { normaliseDocument } from '@resuvue/shared';
+import { pdfDefinition } from '@resuvue/shared/pdf';
+import { resumeSchemas, validate } from '@resuvue/shared/validation';
+import { downloadBlob } from './api.js';
 
 // Every GitHub Pages site of an account shares one localStorage, hence the prefix
-const RESUME = "resuvue:resume:";
-const VERSIONS = "resuvue:versions:";
+const RESUME = 'resuvue:resume:';
+const VERSIONS = 'resuvue:versions:';
 const MAX_VERSIONS = 100;
 
 function fail(message) {
@@ -21,7 +21,7 @@ function storage() {
   try {
     return localStorage;
   } catch {
-    return fail("This browser blocks storage for this page, so résumés cannot be saved.");
+    return fail('This browser blocks storage for this page, so résumés cannot be saved.');
   }
 }
 
@@ -36,10 +36,10 @@ function write(key, value) {
   }
 }
 
-const findResume = id => read(RESUME + id) ?? fail("Résumé not found");
+const findResume = id => read(RESUME + id) ?? fail('Résumé not found');
 const findVersions = id => read(VERSIONS + id) ?? [];
 const findVersion = (id, versionId) =>
-  findVersions(id).find(item => item.id === versionId) ?? fail("Version not found");
+  findVersions(id).find(item => item.id === versionId) ?? fail('Version not found');
 const now = () => new Date().toISOString();
 const versionInfo = ({ id, label, createdAt }) => ({ id, label, createdAt });
 
@@ -79,7 +79,7 @@ export const browserStore = {
 
   async save(id, body) {
     const { title, document, revision } = validate(resumeSchemas.updateResume, body, fail);
-    if (findResume(id).revision !== revision) fail("This résumé was changed in another tab. Reload the page.");
+    if (findResume(id).revision !== revision) fail('This résumé was changed in another tab. Reload the page.');
     write(RESUME + id, { id, title, document, revision: revision + 1, updatedAt: now() });
     return { revision: revision + 1 };
   },
@@ -93,8 +93,8 @@ export const browserStore = {
     const { title, document } = findResume(id);
     // Large, so loaded only when needed
     const [{ default: pdfmake }, { default: fonts }] = await Promise.all([
-      import("pdfmake/build/pdfmake.js"),
-      import("pdfmake/build/vfs_fonts.js"),
+      import('pdfmake/build/pdfmake.js'),
+      import('pdfmake/build/vfs_fonts.js'),
     ]);
     pdfmake.addVirtualFileSystem(fonts);
     downloadBlob(await pdfmake.createPdf(pdfDefinition(document, title)).getBlob(), `${title}.pdf`);

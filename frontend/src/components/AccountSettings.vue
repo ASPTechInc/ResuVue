@@ -5,36 +5,36 @@ SPDX-License-Identifier: MIT
 -->
 
 <script setup>
-import { ref } from "vue";
-import { useRouter } from "vue-router";
-import { changePassword, deleteAccount, signOutOthers, user } from "../session.js";
-import { useAction } from "../useAction.js";
+import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { changePassword, deleteAccount, signOutOthers, user } from '../session.js';
+import { useAction } from '../useAction.js';
 
 const router = useRouter();
 const { busy, error, message, run } = useAction();
-const current = ref("");
-const next = ref("");
-const deletePassword = ref("");
+const current = ref('');
+const next = ref('');
+const deletePassword = ref('');
 
 const change = () =>
   run(async () => {
     await changePassword(current.value, next.value);
-    current.value = next.value = "";
-    return "Your password is changed and your other devices are signed out.";
+    current.value = next.value = '';
+    return 'Your password is changed and your other devices are signed out.';
   });
 
 const signOutElsewhere = () =>
   run(async () => {
     const ended = await signOutOthers();
-    if (ended === 0) return "You are not signed in anywhere else.";
-    return `Signed out of ${ended} other ${ended === 1 ? "device" : "devices"}.`;
+    if (ended === 0) return 'You are not signed in anywhere else.';
+    return `Signed out of ${ended} other ${ended === 1 ? 'device' : 'devices'}.`;
   });
 
 function remove() {
-  if (!confirm("Delete your account and every résumé in it? This cannot be undone.")) return;
+  if (!confirm('Delete your account and every résumé in it? This cannot be undone.')) return;
   run(async () => {
     await deleteAccount(deletePassword.value);
-    await router.push("/sign-in");
+    await router.push('/sign-in');
   });
 }
 </script>

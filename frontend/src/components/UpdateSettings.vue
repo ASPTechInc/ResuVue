@@ -5,15 +5,15 @@ SPDX-License-Identifier: MIT
 -->
 
 <script setup>
-import { BROWSER_ONLY } from "../resumes.js";
-import { autoUpdate, available, checkForUpdates, update } from "../updates.js";
-import { useAction } from "../useAction.js";
+import { BROWSER_ONLY } from '../resumes.js';
+import { autoUpdate, available, checkForUpdates, update } from '../updates.js';
+import { useAction } from '../useAction.js';
 
 const { busy, error, message, run } = useAction();
 
 const check = () =>
   run(async () => {
-    if (!(await checkForUpdates())) return "You have the newest version.";
+    if (!(await checkForUpdates())) return 'You have the newest version.';
     // With automatic updates on, there is no need to ask
     if (autoUpdate.value) update();
   });
@@ -31,7 +31,7 @@ const check = () =>
       <template v-if="!BROWSER_ONLY">New versions appear once whoever runs this server has installed them.</template>
     </p>
     <p v-if="error" class="error" role="alert">{{ error }}</p>
-    <p role="status">{{ available ? "A new version is available." : message }}</p>
+    <p role="status">{{ available ? 'A new version is available.' : message }}</p>
     <div class="actions">
       <button v-if="available" type="button" class="primary" @click="update">Update now</button>
       <button v-else type="button" :disabled="busy" @click="check">Check for updates</button>

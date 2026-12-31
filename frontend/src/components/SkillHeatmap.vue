@@ -5,7 +5,7 @@ SPDX-License-Identifier: MIT
 -->
 
 <script setup>
-import { computed, ref } from "vue";
+import { computed, ref } from 'vue';
 
 const props = defineProps({ heatmap: { type: Object, required: true } });
 
@@ -17,7 +17,7 @@ const legend = computed(() => Array.from({ length: props.heatmap.max + 1 }, (_, 
 
 const active = ref();
 const describe = (row, cell) =>
-  `${row.skill}, ${cell.year}: ${cell.count === 0 ? "not mentioned" : cell.names.join(", ")}`;
+  `${row.skill}, ${cell.year}: ${cell.count === 0 ? 'not mentioned' : cell.names.join(', ')}`;
 </script>
 
 <template>
@@ -39,14 +39,14 @@ const describe = (row, cell) =>
             :title="describe(row, cell)"
             @mouseenter="active = describe(row, cell)"
           >
-            <span>{{ cell.count || "" }}<span v-if="!cell.count" class="visually-hidden">0</span></span>
+            <span>{{ cell.count || '' }}<span v-if="!cell.count" class="visually-hidden">0</span></span>
           </td>
         </tr>
       </tbody>
     </table>
   </div>
   <div class="heatmap-foot">
-    <span>{{ active ?? "Point at a square to see what it counts." }}</span>
+    <span>{{ active ?? 'Point at a square to see what it counts.' }}</span>
     <span v-if="legend.length <= 8" class="heatmap-legend" aria-hidden="true">
       Mentions <i v-for="count in legend" :key="count" :class="`level-${level(count)}`">{{ count }}</i>
     </span>

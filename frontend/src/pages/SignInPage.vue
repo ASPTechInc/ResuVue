@@ -5,18 +5,18 @@ SPDX-License-Identifier: MIT
 -->
 
 <script setup>
-import { computed, ref } from "vue";
-import { useRouter } from "vue-router";
-import { registrationOpen, signIn } from "../session.js";
+import { computed, ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { registrationOpen, signIn } from '../session.js';
 
 const props = defineProps({ mode: { type: String, required: true } });
 
 const router = useRouter();
-const email = ref("");
-const password = ref("");
-const error = ref("");
+const email = ref('');
+const password = ref('');
+const error = ref('');
 const busy = ref(false);
-const registering = computed(() => props.mode === "register");
+const registering = computed(() => props.mode === 'register');
 const open = ref(true);
 
 // If this fails, trying to sign up still gives the reason
@@ -27,10 +27,10 @@ registrationOpen().then(
 
 async function submit() {
   busy.value = true;
-  error.value = "";
+  error.value = '';
   try {
     await signIn(props.mode, { email: email.value, password: password.value });
-    await router.push("/");
+    await router.push('/');
   } catch (reason) {
     error.value = reason.message;
   } finally {
@@ -57,7 +57,7 @@ async function submit() {
       <p>Already have an account? <RouterLink to="/sign-in">Sign in</RouterLink></p>
     </section>
     <form v-else class="card" @submit.prevent="submit">
-      <h2>{{ registering ? "Create an account" : "Sign in" }}</h2>
+      <h2>{{ registering ? 'Create an account' : 'Sign in' }}</h2>
       <label class="field">
         <span>Email</span>
         <input v-model="email" type="email" autocomplete="email" required />
@@ -74,7 +74,7 @@ async function submit() {
         <small v-if="registering">At least 10 characters. A forgotten password cannot be reset, so keep it safe.</small>
       </label>
       <p v-if="error" class="error" role="alert">{{ error }}</p>
-      <button class="primary" :disabled="busy">{{ registering ? "Create account" : "Sign in" }}</button>
+      <button class="primary" :disabled="busy">{{ registering ? 'Create account' : 'Sign in' }}</button>
       <p v-if="registering">Already have an account? <RouterLink to="/sign-in">Sign in</RouterLink></p>
       <p v-else-if="open">New to ResuVue? <RouterLink to="/register">Create an account</RouterLink></p>
     </form>

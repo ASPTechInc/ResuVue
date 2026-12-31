@@ -18,7 +18,7 @@ if docker container inspect "$NAME" >/dev/null 2>&1; then
   docker start "$NAME" >/dev/null
 else
   # Reachable from this computer only, because the password is not a secret. On Linux the container
-  # uses the host's network: VPN applications such as Mullvad block Docker's own network.
+  # uses the host's network: VPN applications such as Mullvad block the network that Docker creates.
   if [[ "$(uname)" == "Linux" ]]; then
     network=(--network host)
     server=(postgres -c listen_addresses=127.0.0.1 -c port="$PORT")

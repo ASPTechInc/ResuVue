@@ -5,20 +5,20 @@ SPDX-License-Identifier: MIT
 -->
 
 <script setup>
-import { TEMPLATES } from "@resuvue/shared";
-import { ref } from "vue";
-import { useRouter } from "vue-router";
-import { isBackup } from "../backup.js";
-import { BROWSER_ONLY, resumes as store } from "../resumes.js";
-import { useAction } from "../useAction.js";
+import { TEMPLATES } from '@resuvue/shared';
+import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { isBackup } from '../backup.js';
+import { BROWSER_ONLY, resumes as store } from '../resumes.js';
+import { useAction } from '../useAction.js';
 
 const router = useRouter();
 const resumes = ref();
-const title = ref("");
+const title = ref('');
 const { busy, error, run } = useAction();
 
 const templateName = id => TEMPLATES.find(template => template.id === id)?.name;
-const formatDate = value => new Date(value).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+const formatDate = value => new Date(value).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 
 async function load() {
   resumes.value = await store.list();
@@ -31,17 +31,17 @@ async function create(body) {
 
 function importFile(event) {
   const [file] = event.target.files;
-  event.target.value = ""; // so that the same file can be chosen again
+  event.target.value = ''; // so that the same file can be chosen again
   if (!file) return;
   run(async () => {
     let document;
     try {
       document = JSON.parse(await file.text());
     } catch {
-      throw new Error("That file is not valid JSON.");
+      throw new Error('That file is not valid JSON.');
     }
-    if (isBackup(document)) throw new Error("That file is a backup. Restore it under Settings.");
-    await create({ title: file.name.replace(/\.json$/i, "").slice(0, 200) || "Imported résumé", document });
+    if (isBackup(document)) throw new Error('That file is a backup. Restore it under Settings.');
+    await create({ title: file.name.replace(/\.json$/i, '').slice(0, 200) || 'Imported résumé', document });
   });
 }
 

@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT
 
 // Prettier formats the code. Run `npm run format` to fix, `npm run format:check` to check.
-// The settings follow the style the code was already written in.
+// JavaScript uses single quotes. CSS, JSON and YAML keep double quotes.
 module.exports = {
   printWidth: 120,
-  arrowParens: "avoid",
+  arrowParens: 'avoid',
+  overrides: [{ files: ['*.js', '*.mjs', '*.vue'], options: { singleQuote: true } }],
 };

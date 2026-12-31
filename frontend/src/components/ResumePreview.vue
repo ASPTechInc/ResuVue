@@ -5,15 +5,15 @@ SPDX-License-Identifier: MIT
 -->
 
 <script setup>
-import { toView } from "@resuvue/shared";
-import { computed } from "vue";
-import PreviewSection from "./PreviewSection.vue";
+import { toView } from '@resuvue/shared';
+import { computed } from 'vue';
+import PreviewSection from './PreviewSection.vue';
 
 const props = defineProps({ document: { type: Object, required: true } });
 
 const view = computed(() => toView(props.document));
 // Only Modern has a sidebar. The others show every section in one column.
-const hasSidebar = computed(() => view.value.template === "modern");
+const hasSidebar = computed(() => view.value.template === 'modern');
 const main = computed(() => view.value.sections.filter(section => !hasSidebar.value || !section.aside));
 const aside = computed(() => view.value.sections.filter(section => hasSidebar.value && section.aside));
 </script>
@@ -22,7 +22,7 @@ const aside = computed(() => view.value.sections.filter(section => hasSidebar.va
   <div class="paper-frame">
     <article class="paper" :class="`paper-${view.template}`" :style="{ '--accent': view.accent }">
       <header>
-        <h1>{{ view.name || "Your name" }}</h1>
+        <h1>{{ view.name || 'Your name' }}</h1>
         <p v-if="view.label" class="paper-label">{{ view.label }}</p>
         <ul v-if="!hasSidebar" class="paper-contact">
           <li v-for="(item, index) in view.contact" :key="index">

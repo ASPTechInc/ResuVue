@@ -2,9 +2,9 @@
 //
 // SPDX-License-Identifier: MIT
 
-import { z } from "zod";
-import { normaliseDocument } from "./document.js";
-import { BASICS_FIELDS, CUSTOM_SECTION, SECTION_TYPES } from "./sections.js";
+import { z } from 'zod';
+import { normaliseDocument } from './document.js';
+import { BASICS_FIELDS, CUSTOM_SECTION, SECTION_TYPES } from './sections.js';
 
 const NUL = String.fromCharCode(0);
 // Plenty for a résumé and enough to stop someone storing a huge file
@@ -14,7 +14,7 @@ const string = max =>
   z
     .string()
     .max(max)
-    .transform(value => value.replaceAll(NUL, ""));
+    .transform(value => value.replaceAll(NUL, ''));
 // Other programs often write null for a value that was left blank
 const optional = schema => z.preprocess(value => value ?? undefined, schema.optional());
 const list = (schema, max = 100) => optional(z.array(schema).max(max));
@@ -57,12 +57,12 @@ const documentSchema = z.object({
   ),
 });
 
-const resumeTitle = string(200).pipe(z.string().trim().min(1, "Enter a title"));
+const resumeTitle = string(200).pipe(z.string().trim().min(1, 'Enter a title'));
 
 export const resumeSchemas = {
   createResume: z.object({ title: resumeTitle, document: documentSchema.optional() }),
   updateResume: z.object({ title: resumeTitle, document: documentSchema, revision: z.int() }),
-  createVersion: z.object({ label: string(200).pipe(z.string().trim().min(1, "Enter a name for the version")) }),
+  createVersion: z.object({ label: string(200).pipe(z.string().trim().min(1, 'Enter a name for the version')) }),
 };
 
 /** Returns the checked data. Calls `fail` with a message for the user, which must throw, if it is invalid. */
@@ -70,7 +70,7 @@ export function validate(schema, body, fail) {
   const result = schema.safeParse(body ?? {});
   if (!result.success) {
     const [{ path, message }] = result.error.issues;
-    fail(path.length > 1 ? `${path.join(".")}: ${message}` : message);
+    fail(path.length > 1 ? `${path.join('.')}: ${message}` : message);
   }
   if (result.data.document) result.data.document = normaliseDocument(result.data.document);
   return result.data;

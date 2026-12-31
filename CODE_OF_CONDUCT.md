@@ -20,7 +20,7 @@ community include:
 - Demonstrating empathy and kindness towards other people
 - Being respectful of differing opinions, viewpoints and experiences
 - Giving and gracefully accepting constructive feedback
-- Accepting responsibility and apologising to those affected by our mistakes,
+- Accepting responsibility and apologising to those affected by our mistakes
   and learning from the experience
 - Focusing on what is best not just for us as individuals but, for the overall
   community
@@ -40,7 +40,7 @@ Examples of unacceptable behaviour include:
 
 Community leaders are responsible for clarifying and enforcing our standards of
 acceptable behaviour and will take appropriate and fair corrective action in
-response to any behaviour that they deem inappropriate, threatening, offensive,
+response to any behaviour that they deem inappropriate, threatening, offensive
 or harmful.
 
 Community leaders have the right and responsibility to remove, edit or reject

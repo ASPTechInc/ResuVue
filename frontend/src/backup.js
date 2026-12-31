@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 // Version 1 is plain and version 2 is encrypted. Use a new number if a change would stop older versions from reading the file
-const FORMAT = "resuvue-backup";
+const FORMAT = 'resuvue-backup';
 
 // What OWASP recommends for PBKDF2 with SHA-256. Slow on purpose, to make guessing the password slow too.
 const ITERATIONS = 600_000;
@@ -12,7 +12,7 @@ export const isBackup = data => data?.format === FORMAT;
 export const isEncrypted = backup => backup.version === 2;
 
 const toBase64 = bytes => {
-  let text = "";
+  let text = '';
   // In parts, because a call can only take so many arguments
   for (let at = 0; at < bytes.length; at += 0x8000) text += String.fromCharCode(...bytes.subarray(at, at + 0x8000));
   return btoa(text);
@@ -21,16 +21,16 @@ const fromBase64 = text => Uint8Array.from(atob(text), character => character.ch
 
 async function deriveKey(password, salt, usage) {
   const material = await crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(password.normalize("NFKC")),
-    "PBKDF2",
+    'raw',
+    new TextEncoder().encode(password.normalize('NFKC')),
+    'PBKDF2',
     false,
-    ["deriveKey"],
+    ['deriveKey'],
   );
   return crypto.subtle.deriveKey(
-    { name: "PBKDF2", hash: "SHA-256", salt, iterations: ITERATIONS },
+    { name: 'PBKDF2', hash: 'SHA-256', salt, iterations: ITERATIONS },
     material,
-    { name: "AES-GCM", length: 256 },
+    { name: 'AES-GCM', length: 256 },
     false,
     [usage],
   );
@@ -40,13 +40,13 @@ async function deriveKey(password, salt, usage) {
 export async function encryptBackup(backup, password) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const key = await deriveKey(password, salt, "encrypt");
+  const key = await deriveKey(password, salt, 'encrypt');
   const plain = new TextEncoder().encode(JSON.stringify(backup));
-  const data = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, plain));
+  const data = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plain));
   return {
     format: FORMAT,
     version: 2,
-    encryption: "PBKDF2-SHA256-600000, AES-256-GCM",
+    encryption: 'PBKDF2-SHA256-600000, AES-256-GCM',
     salt: toBase64(salt),
     iv: toBase64(iv),
     data: toBase64(data),
@@ -55,12 +55,12 @@ export async function encryptBackup(backup, password) {
 
 export async function decryptBackup({ salt, iv, data }, password) {
   try {
-    const key = await deriveKey(password, fromBase64(salt), "decrypt");
-    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromBase64(iv) }, key, fromBase64(data));
+    const key = await deriveKey(password, fromBase64(salt), 'decrypt');
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromBase64(iv) }, key, fromBase64(data));
     return readBackup(new TextDecoder().decode(plain));
   } catch (error) {
     // AES-GCM notices any change to the file, but cannot tell that from a wrong password
-    throw new Error("Wrong password or the file is damaged.", { cause: error });
+    throw new Error('Wrong password or the file is damaged.', { cause: error });
   }
 }
 
@@ -72,7 +72,7 @@ export function readBackup(text) {
   } catch {
     // Reported below
   }
-  if (!isBackup(data)) throw new Error("That file is not a ResuVue backup.");
+  if (!isBackup(data)) throw new Error('That file is not a ResuVue backup.');
   return data;
 }
 
@@ -111,7 +111,7 @@ async function restoreResume(store, { title, document, versions = [] }) {
 /** Adds the résumés in a backup to those already there and returns how many. */
 export async function restoreBackup(store, backup) {
   if (backup.version !== 1 || !Array.isArray(backup.resumes)) {
-    throw new Error("This backup was made by a different version of ResuVue.");
+    throw new Error('This backup was made by a different version of ResuVue.');
   }
   let restored = 0;
   try {

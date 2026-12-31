@@ -2,12 +2,12 @@
 //
 // SPDX-License-Identifier: MIT
 
-import { normaliseDocument } from "@resuvue/shared";
-import { Router } from "express";
-import { QueryTypes } from "sequelize";
-import { HttpError } from "./errors.js";
-import { pdfJobs } from "./pdfJobs.js";
-import { parse, schemas } from "./validation.js";
+import { normaliseDocument } from '@resuvue/shared';
+import { Router } from 'express';
+import { QueryTypes } from 'sequelize';
+import { HttpError } from './errors.js';
+import { pdfJobs } from './pdfJobs.js';
+import { parse, schemas } from './validation.js';
 
 // Stops one account from filling the database
 const MAX_RESUMES = 100;
@@ -42,13 +42,13 @@ export function resumesRouter({ sequelize, Resume, Version }, { pdf, maxStorage 
        ) AS documents`,
       { replacements: { userId }, type: QueryTypes.SELECT, transaction },
     );
-    if (size >= maxStorage) throw new HttpError(409, "Your account is full. Delete a résumé or some versions first.");
+    if (size >= maxStorage) throw new HttpError(409, 'Your account is full. Delete a résumé or some versions first.');
   }
 
   async function findResume(req, options = {}) {
     const { id } = req.params;
     const resume = UUID.test(id) && (await Resume.findOne({ where: { id, userId: req.user.id }, ...options }));
-    if (!resume) throw new HttpError(404, "Résumé not found");
+    if (!resume) throw new HttpError(404, 'Résumé not found');
     return resume;
   }
 
@@ -56,7 +56,7 @@ export function resumesRouter({ sequelize, Resume, Version }, { pdf, maxStorage 
     const id = req.params.versionId;
     // Tied to the résumé or someone else's version could be opened through one of yours
     const version = UUID.test(id) && (await Version.findOne({ where: { id, resumeId: resume.id }, ...options }));
-    if (!version) throw new HttpError(404, "Version not found");
+    if (!version) throw new HttpError(404, 'Version not found');
     return version;
   }
 
@@ -68,12 +68,12 @@ export function resumesRouter({ sequelize, Resume, Version }, { pdf, maxStorage 
     return Version.create({ resumeId: resume.id, label, document: resume.document }, { transaction });
   }
 
-  router.get("/", async (req, res) => {
-    const resumes = await Resume.findAll({ where: { userId: req.user.id }, order: [["updatedAt", "DESC"]] });
+  router.get('/', async (req, res) => {
+    const resumes = await Resume.findAll({ where: { userId: req.user.id }, order: [['updatedAt', 'DESC']] });
     res.json(resumes.map(summary));
   });
 
-  router.post("/", async (req, res) => {
+  router.post('/', async (req, res) => {
     const { title, document = normaliseDocument() } = parse(schemas.createResume, req.body);
     if ((await Resume.count({ where: { userId: req.user.id } })) >= MAX_RESUMES) {
       throw new HttpError(409, `You can have ${MAX_RESUMES} résumés. Delete one first.`);
@@ -82,9 +82,9 @@ export function resumesRouter({ sequelize, Resume, Version }, { pdf, maxStorage 
     res.status(201).json(full(await Resume.create({ userId: req.user.id, title, document })));
   });
 
-  router.get("/:id", async (req, res) => res.json(full(await findResume(req))));
+  router.get('/:id', async (req, res) => res.json(full(await findResume(req))));
 
-  router.put("/:id", async (req, res) => {
+  router.put('/:id', async (req, res) => {
     const { title, document, revision } = parse(schemas.updateResume, req.body);
     const resume = await findResume(req);
     // The revision is part of the WHERE clause, so two saves at once cannot both succeed
@@ -92,43 +92,43 @@ export function resumesRouter({ sequelize, Resume, Version }, { pdf, maxStorage 
       { title, document, revision: revision + 1 },
       { where: { id: resume.id, revision } },
     );
-    if (updated === 0) throw new HttpError(409, "This résumé was changed in another tab or device. Reload the page.");
+    if (updated === 0) throw new HttpError(409, 'This résumé was changed in another tab or device. Reload the page.');
     res.json({ revision: revision + 1 });
   });
 
-  router.delete("/:id", async (req, res) => {
+  router.delete('/:id', async (req, res) => {
     await (await findResume(req)).destroy();
     res.status(204).end();
   });
 
-  router.get("/:id/pdf", async (req, res) => {
+  router.get('/:id/pdf', async (req, res) => {
     const resume = await findResume(req);
     const file = await makePdf(req.user.id, resume.document, resume.title);
     res
       // Leave out characters that Windows does not allow in file names
-      .attachment(`${resume.title.replace(/[\\/:*?"<>|\p{Cc}]/gu, "-")}.pdf`)
-      .type("pdf")
+      .attachment(`${resume.title.replace(/[\\/:*?"<>|\p{Cc}]/gu, '-')}.pdf`)
+      .type('pdf')
       .send(file);
   });
 
-  router.get("/:id/versions", async (req, res) => {
+  router.get('/:id/versions', async (req, res) => {
     const resume = await findResume(req);
-    const versions = await Version.findAll({ where: { resumeId: resume.id }, order: [["createdAt", "DESC"]] });
+    const versions = await Version.findAll({ where: { resumeId: resume.id }, order: [['createdAt', 'DESC']] });
     res.json(versions.map(versionInfo));
   });
 
-  router.get("/:id/versions/:versionId", async (req, res) => {
+  router.get('/:id/versions/:versionId', async (req, res) => {
     const version = await findVersion(req, await findResume(req));
     res.json({ ...versionInfo(version), document: version.document });
   });
 
-  router.post("/:id/versions", async (req, res) => {
+  router.post('/:id/versions', async (req, res) => {
     const { label } = parse(schemas.createVersion, req.body);
     res.status(201).json(versionInfo(await addVersion(await findResume(req), label)));
   });
 
   // Saves the current résumé as a version first, so that restoring can be undone
-  router.post("/:id/versions/:versionId/restore", async (req, res) => {
+  router.post('/:id/versions/:versionId/restore', async (req, res) => {
     const restored = await sequelize.transaction(async transaction => {
       const resume = await findResume(req, { transaction, lock: transaction.LOCK.UPDATE });
       const version = await findVersion(req, resume, { transaction });
@@ -138,7 +138,7 @@ export function resumesRouter({ sequelize, Resume, Version }, { pdf, maxStorage 
     res.json(full(restored));
   });
 
-  router.delete("/:id/versions/:versionId", async (req, res) => {
+  router.delete('/:id/versions/:versionId', async (req, res) => {
     await (await findVersion(req, await findResume(req))).destroy();
     res.status(204).end();
   });

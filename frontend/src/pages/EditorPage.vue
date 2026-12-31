@@ -5,37 +5,37 @@ SPDX-License-Identifier: MIT
 -->
 
 <script setup>
-import { computed, ref } from "vue";
-import { onBeforeRouteLeave } from "vue-router";
-import { downloadBlob } from "../api.js";
-import ContentPanel from "../components/ContentPanel.vue";
-import DesignPanel from "../components/DesignPanel.vue";
-import InsightsPanel from "../components/InsightsPanel.vue";
-import ResumePreview from "../components/ResumePreview.vue";
-import VersionsPanel from "../components/VersionsPanel.vue";
-import { resumes } from "../resumes.js";
-import { useResume } from "../useResume.js";
+import { computed, ref } from 'vue';
+import { onBeforeRouteLeave } from 'vue-router';
+import { downloadBlob } from '../api.js';
+import ContentPanel from '../components/ContentPanel.vue';
+import DesignPanel from '../components/DesignPanel.vue';
+import InsightsPanel from '../components/InsightsPanel.vue';
+import ResumePreview from '../components/ResumePreview.vue';
+import VersionsPanel from '../components/VersionsPanel.vue';
+import { resumes } from '../resumes.js';
+import { useResume } from '../useResume.js';
 
 const props = defineProps({ id: { type: String, required: true } });
 
-const TABS = { content: "Content", design: "Design", versions: "Versions", insights: "Insights", preview: "Preview" };
+const TABS = { content: 'Content', design: 'Design', versions: 'Versions', insights: 'Insights', preview: 'Preview' };
 const STATUS = {
-  loading: "Loading…",
-  saved: "Saved",
-  unsaved: "Unsaved changes",
-  saving: "Saving…",
-  error: "Not saved",
+  loading: 'Loading…',
+  saved: 'Saved',
+  unsaved: 'Unsaved changes',
+  saving: 'Saving…',
+  error: 'Not saved',
 };
 
 const { resume, status, error, save, replace } = useResume(props.id);
-const tab = ref("content");
+const tab = ref('content');
 const document = computed(() => resume.value?.document);
 
-const pdfError = ref("");
+const pdfError = ref('');
 
 // The PDF is made from the stored résumé, so save first
 async function downloadPdf() {
-  pdfError.value = "";
+  pdfError.value = '';
   try {
     await save();
   } catch {
@@ -50,7 +50,7 @@ async function downloadPdf() {
 
 // Includes the design, so importing the file brings back the same résumé
 function downloadJson() {
-  const file = new Blob([JSON.stringify(document.value, null, 2)], { type: "application/json" });
+  const file = new Blob([JSON.stringify(document.value, null, 2)], { type: 'application/json' });
   downloadBlob(file, `${resume.value.title}.json`);
 }
 
@@ -61,7 +61,7 @@ onBeforeRouteLeave(async () => {
     await save();
     return true;
   } catch {
-    return confirm("Your latest changes could not be saved. Leave and lose them?");
+    return confirm('Your latest changes could not be saved. Leave and lose them?');
   }
 });
 </script>

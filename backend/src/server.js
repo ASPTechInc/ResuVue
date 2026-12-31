@@ -2,9 +2,9 @@
 //
 // SPDX-License-Identifier: MIT
 
-import { createApp } from "./app.js";
-import { readConfig } from "./config.js";
-import { connect } from "./database.js";
+import { createApp } from './app.js';
+import { readConfig } from './config.js';
+import { connect } from './database.js';
 
 const config = readConfig();
 const db = connect(config.databaseUrl);
@@ -17,7 +17,7 @@ const server = createApp(db, config).listen(config.port, config.host, error => {
 });
 
 // Finish the requests in progress before closing the database, such as when Docker stops the application
-for (const signal of ["SIGINT", "SIGTERM"]) {
+for (const signal of ['SIGINT', 'SIGTERM']) {
   process.once(signal, () => {
     server.close(() => db.sequelize.close());
     server.closeIdleConnections();

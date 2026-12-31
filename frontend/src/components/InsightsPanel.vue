@@ -5,10 +5,10 @@ SPDX-License-Identifier: MIT
 -->
 
 <script setup>
-import { skillHeatmap, timeline } from "@resuvue/shared";
-import { computed } from "vue";
-import CareerTimeline from "./CareerTimeline.vue";
-import SkillHeatmap from "./SkillHeatmap.vue";
+import { skillHeatmap, timeline } from '@resuvue/shared';
+import { computed } from 'vue';
+import CareerTimeline from './CareerTimeline.vue';
+import SkillHeatmap from './SkillHeatmap.vue';
 
 const props = defineProps({ document: { type: Object, required: true } });
 

@@ -13,12 +13,12 @@ import {
   isCustom,
   itemsOf,
   sectionType,
-} from "@resuvue/shared";
-import { computed } from "vue";
-import { VueDraggable } from "vue-draggable-plus";
-import FieldInput from "./FieldInput.vue";
-import ItemList from "./ItemList.vue";
-import MoveButtons from "./MoveButtons.vue";
+} from '@resuvue/shared';
+import { computed } from 'vue';
+import { VueDraggable } from 'vue-draggable-plus';
+import FieldInput from './FieldInput.vue';
+import ItemList from './ItemList.vue';
+import MoveButtons from './MoveButtons.vue';
 
 // Edited in place: useResume watches the document and saves it
 const props = defineProps({ document: { type: Object, required: true } });
@@ -31,7 +31,7 @@ const sections = computed({
 function addSection() {
   // The prefix is what marks a section as custom; the rest only has to be unique
   const id = `custom-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-  sections.value.push({ id, title: "New section", visible: true, items: [blankItem(id)] });
+  sections.value.push({ id, title: 'New section', visible: true, items: [blankItem(id)] });
 }
 
 function removeSection(index) {
@@ -75,7 +75,7 @@ function setItems(section, items) {
       <summary>
         <span class="handle section-handle" aria-hidden="true">⠿</span>
         <span class="section-title">{{ section.title }}</span>
-        <span class="count">{{ section.visible ? itemsOf(document, section).length : "Hidden" }}</span>
+        <span class="count">{{ section.visible ? itemsOf(document, section).length : 'Hidden' }}</span>
       </summary>
       <div class="section-bar">
         <label class="field">

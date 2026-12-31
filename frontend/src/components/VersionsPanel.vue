@@ -5,25 +5,25 @@ SPDX-License-Identifier: MIT
 -->
 
 <script setup>
-import { ref } from "vue";
-import { resumes } from "../resumes.js";
+import { ref } from 'vue';
+import { resumes } from '../resumes.js';
 
 const props = defineProps({
   id: { type: String, required: true },
   save: { type: Function, required: true },
 });
-const emit = defineEmits(["restored"]);
+const emit = defineEmits(['restored']);
 
 const versions = ref();
-const label = ref("");
-const error = ref("");
+const label = ref('');
+const error = ref('');
 const busy = ref(false);
-const formatDate = value => new Date(value).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+const formatDate = value => new Date(value).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
 
 // Does something and then shows the list as it is now
 async function run(action) {
   busy.value = true;
-  error.value = "";
+  error.value = '';
   try {
     await action();
     versions.value = await resumes.listVersions(props.id);
@@ -39,13 +39,13 @@ const create = () =>
   run(async () => {
     await props.save();
     await resumes.addVersion(props.id, label.value);
-    label.value = "";
+    label.value = '';
   });
 
 const restore = version =>
   run(async () => {
     await props.save();
-    emit("restored", await resumes.restoreVersion(props.id, version.id));
+    emit('restored', await resumes.restoreVersion(props.id, version.id));
   });
 
 function remove(version) {

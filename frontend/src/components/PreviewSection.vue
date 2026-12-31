@@ -24,7 +24,7 @@ defineProps({ section: { type: Object, required: true } });
       <ul v-if="entry.bullets.length">
         <li v-for="(bullet, position) in entry.bullets" :key="position">{{ bullet }}</li>
       </ul>
-      <p v-if="entry.tags.length" class="tags">{{ entry.tags.join(", ") }}</p>
+      <p v-if="entry.tags.length" class="tags">{{ entry.tags.join(', ') }}</p>
     </div>
   </section>
 </template>

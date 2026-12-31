@@ -2,8 +2,8 @@
 //
 // SPDX-License-Identifier: MIT
 
-export * from "./dates.js";
-export * from "./document.js";
-export * from "./insights.js";
-export * from "./sections.js";
-export * from "./view.js";
+export * from './dates.js';
+export * from './document.js';
+export * from './insights.js';
+export * from './sections.js';
+export * from './view.js';

@@ -5,7 +5,7 @@ SPDX-License-Identifier: MIT
 -->
 
 <script setup>
-import { ACCENTS, TEMPLATES } from "@resuvue/shared";
+import { ACCENTS, TEMPLATES } from '@resuvue/shared';
 
 defineProps({ settings: { type: Object, required: true } });
 </script>
@@ -30,7 +30,7 @@ defineProps({ settings: { type: Object, required: true } });
       <label v-for="(accent, index) in ACCENTS" :key="accent" class="swatch" :style="{ background: accent }">
         <input v-model="settings.accent" type="radio" name="accent" :value="accent" />
         <span class="visually-hidden">
-          {{ ["Blue", "Teal", "Violet", "Raspberry", "Brown", "Charcoal"][index] }}
+          {{ ['Blue', 'Teal', 'Violet', 'Raspberry', 'Brown', 'Charcoal'][index] }}
         </span>
       </label>
       <!-- lazy: waits until a colour is chosen instead of following every move in the picker -->

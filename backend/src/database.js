@@ -2,22 +2,22 @@
 //
 // SPDX-License-Identifier: MIT
 
-import { DataTypes, Sequelize } from "sequelize";
-import { migrate } from "./migrations.js";
+import { DataTypes, Sequelize } from 'sequelize';
+import { migrate } from './migrations.js';
 
 const id = { type: DataTypes.UUID, primaryKey: true, defaultValue: DataTypes.UUIDV4 };
 
 /** Connects and defines the models. The tables are created in migrations.js. */
 export function connect(databaseUrl) {
-  const sequelize = new Sequelize(databaseUrl, { dialect: "postgres", logging: false, define: { underscored: true } });
+  const sequelize = new Sequelize(databaseUrl, { dialect: 'postgres', logging: false, define: { underscored: true } });
 
-  const User = sequelize.define("user", {
+  const User = sequelize.define('user', {
     id,
     email: { type: DataTypes.TEXT, allowNull: false },
     passwordHash: { type: DataTypes.TEXT, allowNull: false },
   });
   const Session = sequelize.define(
-    "session",
+    'session',
     {
       tokenHash: { type: DataTypes.TEXT, primaryKey: true },
       userId: { type: DataTypes.UUID, allowNull: false },
@@ -25,7 +25,7 @@ export function connect(databaseUrl) {
     },
     { updatedAt: false },
   );
-  const Resume = sequelize.define("resume", {
+  const Resume = sequelize.define('resume', {
     id,
     userId: { type: DataTypes.UUID, allowNull: false },
     title: { type: DataTypes.TEXT, allowNull: false },
@@ -34,7 +34,7 @@ export function connect(databaseUrl) {
     revision: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 1 },
   });
   const Version = sequelize.define(
-    "version",
+    'version',
     {
       id,
       resumeId: { type: DataTypes.UUID, allowNull: false },

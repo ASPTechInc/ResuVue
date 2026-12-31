@@ -5,31 +5,31 @@ SPDX-License-Identifier: MIT
 -->
 
 <script setup>
-import { ref } from "vue";
-import { downloadBlob } from "../api.js";
-import { createBackup, decryptBackup, encryptBackup, isEncrypted, readBackup, restoreBackup } from "../backup.js";
-import { BROWSER_ONLY, resumes } from "../resumes.js";
-import { useAction } from "../useAction.js";
+import { ref } from 'vue';
+import { downloadBlob } from '../api.js';
+import { createBackup, decryptBackup, encryptBackup, isEncrypted, readBackup, restoreBackup } from '../backup.js';
+import { BROWSER_ONLY, resumes } from '../resumes.js';
+import { useAction } from '../useAction.js';
 
 const { busy, error, message, run } = useAction();
-const password = ref("");
-const repeated = ref("");
+const password = ref('');
+const repeated = ref('');
 const locked = ref(); // an encrypted backup that was chosen and waits for its password
-const unlockPassword = ref("");
-const count = number => `${number} ${number === 1 ? "résumé" : "résumés"}`;
+const unlockPassword = ref('');
+const count = number => `${number} ${number === 1 ? 'résumé' : 'résumés'}`;
 
 const backUp = () =>
   run(async () => {
     // A typing mistake here would make the backup useless
-    if (password.value !== repeated.value) throw new Error("The two passwords are not the same.");
+    if (password.value !== repeated.value) throw new Error('The two passwords are not the same.');
     const backup = await createBackup(resumes);
-    if (backup.resumes.length === 0) return "There are no résumés to back up yet.";
+    if (backup.resumes.length === 0) return 'There are no résumés to back up yet.';
     const contents = password.value ? await encryptBackup(backup, password.value) : backup;
     // Calling it JSON could make a browser change the ending of the file name
-    const file = new Blob([JSON.stringify(contents)], { type: "application/octet-stream" });
+    const file = new Blob([JSON.stringify(contents)], { type: 'application/octet-stream' });
     downloadBlob(file, `resuvue-${backup.createdAt.slice(0, 10)}.backup`);
-    const how = password.value ? "with a password. Keep it safe: nobody can open the file without it" : "unencrypted";
-    password.value = repeated.value = "";
+    const how = password.value ? 'with a password. Keep it safe: nobody can open the file without it' : 'unencrypted';
+    password.value = repeated.value = '';
     return `Backed up ${count(backup.resumes.length)}, ${how}.`;
   });
 
@@ -37,10 +37,10 @@ const restore = async backup => `Restored ${count(await restoreBackup(resumes, b
 
 function choose(event) {
   const [file] = event.target.files;
-  event.target.value = ""; // so that the same file can be chosen again
+  event.target.value = ''; // so that the same file can be chosen again
   if (!file) return;
   locked.value = undefined;
-  unlockPassword.value = "";
+  unlockPassword.value = '';
   run(async () => {
     const backup = readBackup(await file.text());
     if (!isEncrypted(backup)) return restore(backup);
@@ -52,7 +52,7 @@ const unlock = () =>
   run(async () => {
     const backup = await decryptBackup(locked.value, unlockPassword.value);
     locked.value = undefined;
-    unlockPassword.value = "";
+    unlockPassword.value = '';
     return restore(backup);
   });
 </script>

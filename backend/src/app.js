@@ -2,23 +2,23 @@
 //
 // SPDX-License-Identifier: MIT
 
-import fs from "node:fs";
-import path from "node:path";
-import compression from "compression";
-import express from "express";
-import helmet from "helmet";
-import { authRouter, requireUser } from "./auth.js";
-import { HttpError } from "./errors.js";
-import { resumesRouter } from "./resumes.js";
+import fs from 'node:fs';
+import path from 'node:path';
+import compression from 'compression';
+import express from 'express';
+import helmet from 'helmet';
+import { authRouter, requireUser } from './auth.js';
+import { HttpError } from './errors.js';
+import { resumesRouter } from './resumes.js';
 
-const FRONTEND = path.resolve(import.meta.dirname, "../../frontend/dist");
+const FRONTEND = path.resolve(import.meta.dirname, '../../frontend/dist');
 
 /** Blocks requests that change data when they were sent by a page on another site (CSRF). */
 function sameOrigin(req, res, next) {
   const { origin } = req.headers;
-  if (!["GET", "HEAD", "OPTIONS"].includes(req.method) && origin) {
+  if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method) && origin) {
     if (!URL.canParse(origin) || new URL(origin).host !== req.host) {
-      throw new HttpError(403, "Requests from other sites are not allowed");
+      throw new HttpError(403, 'Requests from other sites are not allowed');
     }
   }
   next();
@@ -28,7 +28,7 @@ function sameOrigin(req, res, next) {
 export function createApp(db, config) {
   const app = express();
   // How many proxies' X-Forwarded-* headers to believe. None by default, because anyone can send them.
-  app.set("trust proxy", config.trustProxy ?? 0);
+  app.set('trust proxy', config.trustProxy ?? 0);
   app.use(
     helmet({
       contentSecurityPolicy: {
@@ -44,30 +44,30 @@ export function createApp(db, config) {
   const api = express.Router();
   // Answers can hold private data, so nothing may keep a copy
   api.use((req, res, next) => {
-    res.set("Cache-Control", "no-store");
+    res.set('Cache-Control', 'no-store');
     next();
   });
   // Docker calls this to see whether the application and its database are up
-  api.get("/health", async (req, res) => {
+  api.get('/health', async (req, res) => {
     await db.sequelize.authenticate();
-    res.json({ status: "ok" });
+    res.json({ status: 'ok' });
   });
-  api.use(sameOrigin, express.json({ limit: "1mb" }));
-  api.use("/auth", authRouter(db, config));
-  api.use("/resumes", requireUser(db), resumesRouter(db, config));
+  api.use(sameOrigin, express.json({ limit: '1mb' }));
+  api.use('/auth', authRouter(db, config));
+  api.use('/resumes', requireUser(db), resumesRouter(db, config));
   api.use(() => {
-    throw new HttpError(404, "Not found");
+    throw new HttpError(404, 'Not found');
   });
-  app.use("/api", api);
+  app.use('/api', api);
 
   // In production this server also serves the built frontend
   if (fs.existsSync(FRONTEND)) {
     app.use(compression()); // after the API, whose answers can hold private data
     // Built assets have a hash of their content in their name, so browsers never need to ask again
-    app.use("/assets", express.static(path.join(FRONTEND, "assets"), { immutable: true, maxAge: "1y" }));
+    app.use('/assets', express.static(path.join(FRONTEND, 'assets'), { immutable: true, maxAge: '1y' }));
     app.use(express.static(FRONTEND));
     // Any other address is a page of the frontend, whose router takes over
-    app.get("/{*path}", (req, res) => res.sendFile("index.html", { root: FRONTEND }));
+    app.get('/{*path}', (req, res) => res.sendFile('index.html', { root: FRONTEND }));
   }
 
   app.use((error, req, res, next) => {
@@ -79,7 +79,7 @@ export function createApp(db, config) {
     const message =
       error instanceof HttpError
         ? error.message
-        : ({ 400: "Invalid request", 413: "The résumé is too large" }[status] ?? "Something went wrong");
+        : ({ 400: 'Invalid request', 413: 'The résumé is too large' }[status] ?? 'Something went wrong');
     res.status(status).json({ error: message });
   });
 

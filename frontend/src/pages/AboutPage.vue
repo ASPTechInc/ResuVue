@@ -5,12 +5,12 @@ SPDX-License-Identifier: MIT
 -->
 
 <script setup>
-import { DOCUMENTS } from "../documents.js";
-import { BROWSER_ONLY } from "../resumes.js";
+import { DOCUMENTS } from '../documents.js';
+import { BROWSER_ONLY } from '../resumes.js';
 
 const SOURCE = import.meta.env.APP_SOURCE;
 const VERSION = import.meta.env.APP_VERSION;
-const composeUrl = new URL("compose.yaml", location.href.split("#")[0]).href;
+const composeUrl = new URL('compose.yaml', location.href.split('#')[0]).href;
 </script>
 
 <template>
@@ -20,7 +20,7 @@ const composeUrl = new URL("compose.yaml", location.href.split("#")[0]).href;
       ResuVue is free and open-source software under the MIT Licence. Anyone may use, study, share and change it. It has
       no advertising, analytics or tracking.
     </p>
-    <p>{{ VERSION === "0.0.0" ? "Development version" : `Version ${VERSION}` }}</p>
+    <p>{{ VERSION === '0.0.0' ? 'Development version' : `Version ${VERSION}` }}</p>
     <ul class="links">
       <li v-for="({ title }, name) in DOCUMENTS" :key="name">
         <RouterLink :to="`/about/${name}`">{{ title }}</RouterLink>

@@ -5,18 +5,18 @@ SPDX-License-Identifier: MIT
 -->
 
 <script setup>
-import { defineAsyncComponent } from "vue";
-import AccountSettings from "../components/AccountSettings.vue";
-import DataSettings from "../components/DataSettings.vue";
-import { BROWSER_ONLY } from "../resumes.js";
-import { user } from "../session.js";
-import { theme } from "../theme.js";
+import { defineAsyncComponent } from 'vue';
+import AccountSettings from '../components/AccountSettings.vue';
+import DataSettings from '../components/DataSettings.vue';
+import { BROWSER_ONLY } from '../resumes.js';
+import { user } from '../session.js';
+import { theme } from '../theme.js';
 
 // Written so that a build without the updater does not contain it
 const UpdateSettings = import.meta.env.UPDATER
-  ? defineAsyncComponent(() => import("../components/UpdateSettings.vue"))
+  ? defineAsyncComponent(() => import('../components/UpdateSettings.vue'))
   : undefined;
-const THEMES = { system: "System", light: "Light", dark: "Dark" };
+const THEMES = { system: 'System', light: 'Light', dark: 'Dark' };
 </script>
 
 <template>

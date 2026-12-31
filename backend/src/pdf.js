@@ -2,9 +2,9 @@
 //
 // SPDX-License-Identifier: MIT
 
-import { pdfDefinition } from "@resuvue/shared/pdf";
-import pdfmake from "pdfmake";
-import roboto from "pdfmake/fonts/Roboto.js";
+import { pdfDefinition } from '@resuvue/shared/pdf';
+import pdfmake from 'pdfmake';
+import roboto from 'pdfmake/fonts/Roboto.js';
 
 pdfmake.setFonts(roboto);
 // Résumé content must never make the server open a file or a web address
