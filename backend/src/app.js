@@ -73,7 +73,11 @@ export function createApp(db, config) {
   if (fs.existsSync(FRONTEND)) {
     app.use(compression()); // after the API, whose answers can hold private data
     // Built assets have a hash of their content in their name, so browsers never need to ask again
-    app.use('/assets', frontendLimiter, express.static(path.join(FRONTEND, 'assets'), { immutable: true, maxAge: '1y' }));
+    app.use(
+      '/assets',
+      frontendLimiter,
+      express.static(path.join(FRONTEND, 'assets'), { immutable: true, maxAge: '1y' }),
+    );
     app.use(frontendLimiter, express.static(FRONTEND));
     // Any other address is a page of the frontend, whose router takes over
     app.get('/{*path}', frontendLimiter, (req, res) => res.sendFile('index.html', { root: FRONTEND }));
