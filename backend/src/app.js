@@ -32,6 +32,10 @@ export function createApp(db, config) {
     windowMs: 15 * 60 * 1000, // 15 minutes
     max: 200, // max 200 requests per IP per window for frontend pages/assets
   });
+  const healthLimiter = rateLimit({
+    windowMs: 60 * 1000, // 1 minute
+    max: 30, // max 30 health checks per IP per minute
+  });
   // How many proxies' X-Forwarded-* headers to believe. None by default, because anyone can send them.
   app.set('trust proxy', config.trustProxy ?? 0);
   app.use(
@@ -53,7 +57,7 @@ export function createApp(db, config) {
     next();
   });
   // Docker calls this to see whether the application and its database are up
-  api.get('/health', async (req, res) => {
+  api.get('/health', healthLimiter, async (req, res) => {
     await db.sequelize.authenticate();
     res.json({ status: 'ok' });
   });
