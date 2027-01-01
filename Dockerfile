@@ -5,7 +5,7 @@
 # The build stages run on the processor of the computer that builds the image. Only JavaScript is copied from them, so the
 # same files work in the image for every platform.
 
-FROM --platform=${BUILDPLATFORM:-linux/amd64} node:22-alpine AS manifests
+FROM --platform=${BUILDPLATFORM:-linux/amd64} node:26-alpine AS manifests
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY shared/package.json shared/
@@ -24,7 +24,7 @@ RUN RESUVUE_NO_UPDATER="$RESUVUE_NO_UPDATER" npm run build
 FROM manifests AS dependencies
 RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund --workspace backend --workspace shared
 
-FROM node:22-alpine
+FROM node:26-alpine
 LABEL org.opencontainers.image.title="ResuVue" \
       org.opencontainers.image.description="Create professional résumés. Free and open source." \
       org.opencontainers.image.source="https://github.com/ASPTechInc/ResuVue" \
